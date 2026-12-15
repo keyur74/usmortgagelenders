@@ -137,10 +137,14 @@ a {
 }
 
 .btn-primary:hover {
-  background: var(--white);
-  color: var(--blue);
-  border-color: var(--blue);
-  box-shadow: 0 12px 26px rgba(17, 108, 176, 0.22);
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+  box-shadow: 0 12px 26px rgba(11, 31, 63, 0.34);
+}
+
+.calc-result .btn-primary:hover {
+  border-color: #38bdf8;
 }
 
 .btn-outline {
