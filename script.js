@@ -40,6 +40,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') closeDrawer();
   });
 
+  // FAQ Accordions
+  document.querySelectorAll('.faq-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item?.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  });
+
   // Hero Pre-Qualification Lead Form
   const leadForm = document.getElementById('hero-lead-form');
   const leadStatus = document.getElementById('lead-status');
