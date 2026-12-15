@@ -88,6 +88,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const monthlyOut = document.getElementById('calc-monthly');
   const loanOut = document.getElementById('calc-loan-amt');
 
+  let loanTermYears = 30;
+
   const updateCalc = () => {
     if (!priceInput || !downInput || !rateInput) return;
     const price = Number(priceInput.value);
@@ -95,14 +97,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const rate = Number(rateInput.value);
     const principal = price * (1 - downPct / 100);
     const r = rate / 100 / 12;
-    const n = 360;
+    const n = loanTermYears * 12;
     const monthly = r === 0 ? principal / n : (principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
 
     if (priceLabel) priceLabel.textContent = `$${price.toLocaleString('en-US')}`;
     if (downLabel) downLabel.textContent = `${downPct}% ($${Math.round((price * downPct) / 100).toLocaleString('en-US')})`;
-    if (rateLabel) rateLabel.textContent = `${rate.toFixed(2)}%`;
+    if (rateLabel) rateLabel.textContent = `${rate.toFixed(3)}%`;
     if (monthlyOut) monthlyOut.textContent = `$${Math.round(monthly).toLocaleString('en-US')}/mo`;
-    if (loanOut) loanOut.textContent = `Est. 30-Yr Principal & Interest on $${Math.round(principal).toLocaleString('en-US')} loan`;
+    if (loanOut) loanOut.textContent = `Est. ${loanTermYears}-Yr Principal & Interest on $${Math.round(principal).toLocaleString('en-US')} loan`;
   };
 
   [priceInput, downInput, rateInput].forEach((el) => el?.addEventListener('input', updateCalc));
@@ -114,6 +116,9 @@ document.addEventListener('DOMContentLoaded', () => {
     tile.addEventListener('click', () => {
       rateTiles.forEach((t) => t.classList.remove('active'));
       tile.classList.add('active');
+      if (tile.dataset.term) {
+        loanTermYears = Number(tile.dataset.term) || 30;
+      }
       if (rateInput && tile.dataset.rate) {
         rateInput.value = tile.dataset.rate;
         updateCalc();
@@ -148,8 +153,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!scenarioBanner || !priceInput || !downInput) return;
     const p = Number(priceInput.value).toLocaleString('en-US');
     const d = downInput.value;
+    const rVal = rateInput ? `${Number(rateInput.value).toFixed(3)}%` : '';
     const m = monthlyOut?.textContent || '';
-    scenarioBanner.textContent = `Scenario Attached: $${p} Price • ${d}% Down • Est. ${m}`;
+    scenarioBanner.textContent = `Scenario Attached: $${p} Price • ${d}% Down • ${loanTermYears}-Yr @ ${rVal} • Est. ${m}`;
     scenarioBanner.hidden = false;
   });
 

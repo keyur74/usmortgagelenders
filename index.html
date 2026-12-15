@@ -415,9 +415,57 @@
     <section class="section-pad calc-section" id="calculator">
       <div class="container">
         <div class="section-header centered">
-          <span class="eyebrow">Interactive Estimator</span>
-          <h2 class="heading">Estimate Your Monthly Payment</h2>
-          <p>Adjust property price, down payment, and rate to preview your monthly principal &amp; interest.</p>
+          <span class="eyebrow">Today's Rates &amp; Calculator</span>
+          <h2 class="heading">Check Live Rates &amp; Estimate Your Payment</h2>
+          <p>Click any national benchmark rate below to apply it, then adjust property price and down payment.</p>
+        </div>
+
+        <div class="rates-panel" aria-label="National Average Interest Rates">
+          <div class="rates-head">
+            <div>
+              <span class="eyebrow" style="margin-bottom: 4px;">Optimal Blue OBMMI&trade; &bull; Updated 12/14/26</span>
+              <h3>National Average Interest Rates</h3>
+            </div>
+            <span class="rates-hint">Click any rate to apply to calculator</span>
+          </div>
+          <div class="rates-grid">
+            <button class="rate-tile active" type="button" data-rate="7.089" data-term="30">
+              <span class="rate-name">30-Yr. Conforming</span>
+              <strong class="rate-val">7.089%</strong>
+              <span class="rate-chg down">&#9660; -0.031</span>
+              <span class="rate-range">30-Day: 7.089% – 7.287%</span>
+            </button>
+            <button class="rate-tile" type="button" data-rate="7.120" data-term="30">
+              <span class="rate-name">30-Yr. Jumbo</span>
+              <strong class="rate-val">7.120%</strong>
+              <span class="rate-chg down">&#9660; -0.024</span>
+              <span class="rate-range">30-Day: 7.101% – 7.677%</span>
+            </button>
+            <button class="rate-tile" type="button" data-rate="6.877" data-term="30">
+              <span class="rate-name">30-Yr. FHA</span>
+              <strong class="rate-val">6.877%</strong>
+              <span class="rate-chg down">&#9660; -0.055</span>
+              <span class="rate-range">30-Day: 6.877% – 7.117%</span>
+            </button>
+            <button class="rate-tile" type="button" data-rate="6.727" data-term="30">
+              <span class="rate-name">30-Yr. VA</span>
+              <strong class="rate-val">6.727%</strong>
+              <span class="rate-chg down">&#9660; -0.071</span>
+              <span class="rate-range">30-Day: 6.727% – 6.982%</span>
+            </button>
+            <button class="rate-tile" type="button" data-rate="6.933" data-term="30">
+              <span class="rate-name">30-Yr. USDA</span>
+              <strong class="rate-val">6.933%</strong>
+              <span class="rate-chg down">&#9660; -0.073</span>
+              <span class="rate-range">30-Day: 6.897% – 7.150%</span>
+            </button>
+            <button class="rate-tile" type="button" data-rate="6.546" data-term="15">
+              <span class="rate-name">15-Yr. Conforming</span>
+              <strong class="rate-val">6.546%</strong>
+              <span class="rate-chg up">&#9650; +0.059</span>
+              <span class="rate-range">30-Day: 6.424% – 6.704%</span>
+            </button>
+          </div>
         </div>
 
         <div class="calc-card">
@@ -431,63 +479,16 @@
               <input id="calc-down" type="range" min="3" max="40" step="1" value="10" />
             </div>
             <div>
-              <div class="calc-row-head"><span>Estimated Interest Rate</span><span id="calc-rate-val">6.50%</span></div>
-              <input id="calc-rate" type="range" min="4.5" max="10.5" step="0.001" value="6.5" />
+              <div class="calc-row-head"><span>Estimated Interest Rate</span><span id="calc-rate-val">7.089%</span></div>
+              <input id="calc-rate" type="range" min="4.5" max="10.5" step="0.001" value="7.089" />
             </div>
           </div>
 
           <div class="calc-result">
             <span class="calc-result-label">Estimated Payment</span>
-            <div class="calc-result-value" id="calc-monthly">$2,560/mo</div>
+            <div class="calc-result-value" id="calc-monthly">$2,719/mo</div>
             <p class="calc-result-sub" id="calc-loan-amt">Est. 30-Yr Principal &amp; Interest on $405,000 loan</p>
             <a class="btn btn-primary" id="lock-scenario-btn" href="#prequalify">Lock In This Scenario &rarr;</a>
-          </div>
-        </div>
-        <div class="rates-panel" aria-label="National Average Interest Rates">
-          <div class="rates-head">
-            <div>
-              <span class="eyebrow" style="margin-bottom: 4px;">Optimal Blue OBMMI&trade; &bull; Updated 12/14/26</span>
-              <h3>National Average Interest Rates</h3>
-            </div>
-            <span class="rates-hint">Click any rate to apply to calculator</span>
-          </div>
-          <div class="rates-grid">
-            <button class="rate-tile" type="button" data-rate="7.089">
-              <span class="rate-name">30-Yr. Conforming</span>
-              <strong class="rate-val">7.089%</strong>
-              <span class="rate-chg down">&#9660; -0.031</span>
-              <span class="rate-range">30-Day: 7.089% – 7.287%</span>
-            </button>
-            <button class="rate-tile" type="button" data-rate="7.120">
-              <span class="rate-name">30-Yr. Jumbo</span>
-              <strong class="rate-val">7.120%</strong>
-              <span class="rate-chg down">&#9660; -0.024</span>
-              <span class="rate-range">30-Day: 7.101% – 7.677%</span>
-            </button>
-            <button class="rate-tile" type="button" data-rate="6.877">
-              <span class="rate-name">30-Yr. FHA</span>
-              <strong class="rate-val">6.877%</strong>
-              <span class="rate-chg down">&#9660; -0.055</span>
-              <span class="rate-range">30-Day: 6.877% – 7.117%</span>
-            </button>
-            <button class="rate-tile" type="button" data-rate="6.727">
-              <span class="rate-name">30-Yr. VA</span>
-              <strong class="rate-val">6.727%</strong>
-              <span class="rate-chg down">&#9660; -0.071</span>
-              <span class="rate-range">30-Day: 6.727% – 6.982%</span>
-            </button>
-            <button class="rate-tile" type="button" data-rate="6.933">
-              <span class="rate-name">30-Yr. USDA</span>
-              <strong class="rate-val">6.933%</strong>
-              <span class="rate-chg down">&#9660; -0.073</span>
-              <span class="rate-range">30-Day: 6.897% – 7.150%</span>
-            </button>
-            <button class="rate-tile" type="button" data-rate="6.546">
-              <span class="rate-name">15-Yr. Conforming</span>
-              <strong class="rate-val">6.546%</strong>
-              <span class="rate-chg up">&#9650; +0.059</span>
-              <span class="rate-range">30-Day: 6.424% – 6.704%</span>
-            </button>
           </div>
         </div>
       </div>

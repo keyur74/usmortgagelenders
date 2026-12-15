@@ -995,7 +995,8 @@ body.drawer-open {
 
 /* National Average Rates Panel */
 .rates-panel {
-  margin-top: 28px;
+  margin-top: 0;
+  margin-bottom: 24px;
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
