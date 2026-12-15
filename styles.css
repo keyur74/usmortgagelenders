@@ -997,11 +997,16 @@ body.drawer-open {
 .rates-panel {
   margin-top: 0;
   margin-bottom: 24px;
-  background: var(--white);
-  border: 1px solid var(--border);
+  background: linear-gradient(135deg, #0b1f3f 0%, #102a56 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-lg);
   padding: 28px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
+  color: var(--white);
+}
+
+.rates-panel .eyebrow {
+  color: #7dd3fc;
 }
 
 .rates-head {
@@ -1016,14 +1021,14 @@ body.drawer-open {
 .rates-head h3 {
   font-size: 1.3rem;
   font-weight: 800;
-  color: var(--navy);
+  color: var(--white);
   margin: 0;
 }
 
 .rates-hint {
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--muted);
+  color: #cbd5e1;
 }
 
 .rates-grid {
@@ -1033,8 +1038,8 @@ body.drawer-open {
 }
 
 .rate-tile {
-  background: var(--mist);
-  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-md);
   padding: 16px 12px;
   text-align: center;
@@ -1044,13 +1049,14 @@ body.drawer-open {
   flex-direction: column;
   align-items: center;
   gap: 5px;
-  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .rate-tile:hover,
 .rate-tile.active {
-  border-color: var(--blue);
-  background: var(--blue-soft);
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.16);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
   transform: translateY(-2px);
 }
 
@@ -1059,13 +1065,13 @@ body.drawer-open {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--navy);
+  color: #e2e8f0;
 }
 
 .rate-val {
   font-size: 1.32rem;
   font-weight: 800;
-  color: var(--blue);
+  color: #38bdf8;
   line-height: 1.15;
 }
 
@@ -1075,16 +1081,16 @@ body.drawer-open {
 }
 
 .rate-chg.down {
-  color: #dc2626;
+  color: #f87171;
 }
 
 .rate-chg.up {
-  color: #16a34a;
+  color: #4ade80;
 }
 
 .rate-range {
   font-size: 0.72rem;
-  color: var(--muted);
+  color: #94a3b8;
 }
 
 .scenario-banner {
@@ -1150,7 +1156,7 @@ body.drawer-open {
 
 /* About / Broker Trust Section */
 .about-section {
-  background: var(--white);
+  background: var(--mist);
 }
 
 .split-grid {
