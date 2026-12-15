@@ -1732,30 +1732,34 @@ body.drawer-open {
   }
 }
 
-/* Highlighted clickable phone numbers */
-.phone-highlight {
-  display: inline-block;
+/* Highlighted clickable inline links (phone, email, address, NMLS, content links) */
+.phone-highlight,
+.inline-highlight {
   color: var(--blue);
   font-weight: 700;
-  background: rgba(0, 102, 178, 0.09);
-  padding: 1px 7px;
-  border-radius: 5px;
-  white-space: nowrap;
   text-decoration: none;
-  transition: background-color 0.18s ease, color 0.18s ease;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease;
 }
 
-.phone-highlight:hover {
-  background: var(--blue);
-  color: var(--white);
+.phone-highlight {
+  white-space: nowrap;
 }
 
-.phone-highlight-dark {
+.phone-highlight:hover,
+.inline-highlight:hover {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.phone-highlight-dark,
+.inline-highlight-dark {
   color: #7dd3fc;
-  background: rgba(125, 211, 252, 0.14);
 }
 
-.phone-highlight-dark:hover {
-  background: #38bdf8;
-  color: #081833;
+.phone-highlight-dark:hover,
+.inline-highlight-dark:hover {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
