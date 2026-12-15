@@ -99,6 +99,19 @@ document.addEventListener('DOMContentLoaded', () => {
   [priceInput, downInput, rateInput].forEach((el) => el?.addEventListener('input', updateCalc));
   updateCalc();
 
+  // Click any National Average Rate tile to apply rate into calculator
+  const rateTiles = document.querySelectorAll('.rate-tile');
+  rateTiles.forEach((tile) => {
+    tile.addEventListener('click', () => {
+      rateTiles.forEach((t) => t.classList.remove('active'));
+      tile.classList.add('active');
+      if (rateInput && tile.dataset.rate) {
+        rateInput.value = tile.dataset.rate;
+        updateCalc();
+      }
+    });
+  });
+
   // Instant SEO Program Finder search
   const seoSearch = document.getElementById('seo-search');
   const seoCols = document.querySelectorAll('.seo-dir-col');

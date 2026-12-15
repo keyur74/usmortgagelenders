@@ -993,6 +993,99 @@ body.drawer-open {
   margin: 0 0 22px;
 }
 
+/* National Average Rates Panel */
+.rates-panel {
+  margin-top: 28px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.rates-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.rates-head h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0;
+}
+
+.rates-hint {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.rates-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.rate-tile {
+  background: var(--mist);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 12px;
+  text-align: center;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.rate-tile:hover,
+.rate-tile.active {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+  transform: translateY(-2px);
+}
+
+.rate-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+}
+
+.rate-val {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1.15;
+}
+
+.rate-chg {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.rate-chg.down {
+  color: #dc2626;
+}
+
+.rate-chg.up {
+  color: #16a34a;
+}
+
+.rate-range {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
 .scenario-banner {
   margin-bottom: 14px;
   padding: 10px 14px;
@@ -1353,6 +1446,10 @@ body.drawer-open {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .rates-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
   .seo-dir-head {
     flex-direction: column;
     align-items: stretch;
@@ -1409,6 +1506,10 @@ body.drawer-open {
   .authority-grid,
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+
+  .rates-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .mobile-sticky-bar {
