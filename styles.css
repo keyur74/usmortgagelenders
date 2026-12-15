@@ -1248,14 +1248,40 @@ body.drawer-open {
 }
 
 .faq-plus {
-  font-size: 1.35rem;
-  color: var(--blue);
-  line-height: 1;
-  transition: transform 0.2s ease;
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  font-size: 0;
+  color: transparent;
 }
 
-.faq-item.open .faq-plus {
-  transform: rotate(45deg);
+.faq-plus::before,
+.faq-plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: var(--blue);
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.faq-plus::before {
+  width: 14px;
+  height: 2px;
+  transform: translate(-50%, -50%);
+}
+
+.faq-plus::after {
+  width: 2px;
+  height: 14px;
+  transform: translate(-50%, -50%) scaleY(1);
+}
+
+.faq-item.open .faq-plus::after {
+  opacity: 0;
+  transform: translate(-50%, -50%) scaleY(0);
 }
 
 .faq-body {
