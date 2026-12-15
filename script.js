@@ -265,4 +265,32 @@ document.addEventListener('DOMContentLoaded', () => {
     applyTransform();
     requestAnimationFrame(tick);
   }
+
+  // Subtle scroll-reveal fade-up for cards & sections
+  const revealTargets = document.querySelectorAll(
+    '.program-card, .rates-panel, .calc-card, .step-card, .about-photo-card, .about-copy, .faq-item'
+  );
+  if (revealTargets.length && 'IntersectionObserver' in window) {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced) {
+      revealTargets.forEach((el) => {
+        el.classList.add('reveal-up');
+      });
+      const revealObs = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const siblings = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.classList.contains('reveal-up')) : [];
+            const idx = Math.max(0, siblings.indexOf(el));
+            el.style.transitionDelay = `${Math.min(idx * 55, 165)}ms`;
+            el.classList.add('is-visible');
+            obs.unobserve(el);
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+      );
+      revealTargets.forEach((el) => revealObs.observe(el));
+    }
+  }
 });

@@ -543,7 +543,6 @@ body.drawer-open {
 .lead-card {
   background: var(--white);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--blue);
   border-radius: var(--radius-lg);
   padding: 30px;
   box-shadow: var(--shadow-lg);
@@ -1668,5 +1667,67 @@ body.drawer-open {
 
   .review-card {
     flex: 0 0 100%;
+  }
+}
+
+/* Subtle, tasteful entrance & scroll-reveal animations */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-copy {
+  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lead-card {
+  animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.program-link {
+  display: inline-block;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.program-card:hover .program-link {
+  transform: translateX(3px);
+}
+
+.step-card {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy,
+  .lead-card {
+    animation: none;
+  }
+
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
