@@ -1731,3 +1731,31 @@ body.drawer-open {
     transition: none;
   }
 }
+
+/* Highlighted clickable phone numbers */
+.phone-highlight {
+  display: inline-block;
+  color: var(--blue);
+  font-weight: 700;
+  background: rgba(0, 102, 178, 0.09);
+  padding: 1px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.phone-highlight:hover {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.phone-highlight-dark {
+  color: #7dd3fc;
+  background: rgba(125, 211, 252, 0.14);
+}
+
+.phone-highlight-dark:hover {
+  background: #38bdf8;
+  color: #081833;
+}
