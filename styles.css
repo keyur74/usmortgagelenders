@@ -1100,6 +1100,18 @@ body.drawer-open {
   margin-bottom: 32px;
 }
 
+.reviews-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.reviews-google-btn {
+  padding: 11px 20px;
+  font-size: 0.82rem;
+}
+
 .reviews-top-arrows {
   display: flex;
   align-items: center;
@@ -1419,6 +1431,17 @@ body.drawer-open {
     flex-direction: column;
     align-items: flex-start;
     gap: 14px;
+  }
+
+  .reviews-top-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .reviews-google-btn {
+    width: 100%;
   }
 
   .reviews-top-arrows {
